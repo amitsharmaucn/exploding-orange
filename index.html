@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exploding Orange</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: transparent; /* Keeps it seamless in Genially */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        .orange-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* The main unexploded orange */
+        .whole-orange {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.1s ease;
+        }
+
+        .whole-orange:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hidden by default, contains the debris */
+        .explosion {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            opacity: 0;
+        }
+
+        /* Reset text */
+        .reset-hint {
+            position: absolute;
+            bottom: 10px;
+            color: #ff6600;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Animation states */
+        .exploded .whole-orange {
+            display: none;
+        }
+
+        .exploded .explosion {
+            display: block;
+        }
+
+        .exploded .reset-hint {
+            opacity: 1;
+        }
+
+        /* Particle Trajectories */
+        @keyframes burst-1 {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(-120px, -120px) rotate(-180deg); opacity: 0; }
+        }
+        @keyframes burst-2 {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(120px, -120px) rotate(180deg); opacity: 0; }
+        }
+        @keyframes burst-3 {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(-150px, 40px) rotate(-90deg); opacity: 0; }
+        }
+        @keyframes burst-4 {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(150px, 40px) rotate(270deg); opacity: 0; }
+        }
+        @keyframes burst-5 {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(-60px, 150px) rotate(120deg); opacity: 0; }
+        }
+        @keyframes burst-6 {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(60px, 150px) rotate(-120deg); opacity: 0; }
+        }
+
+        .p1 { top: 20px; left: 20px; animation: burst-1 0.6s forwards ease-out; }
+        .p2 { top: 20px; right: 20px; animation: burst-2 0.6s forwards ease-out; }
+        .p3 { top: 80px; left: 10px; animation: burst-3 0.6s forwards ease-out; }
+        .p4 { top: 80px; right: 10px; animation: burst-4 0.6s forwards ease-out; }
+        .p5 { bottom: 20px; left: 40px; animation: burst-5 0.6s forwards ease-out; }
+        .p6 { bottom: 20px; right: 40px; animation: burst-6 0.6s forwards ease-out; }
+    </style>
+</head>
+<body>
+
+    <div class="orange-container" id="orangeContainer" onclick="explodeOrange()">
+        <svg class="whole-orange" viewBox="0 0 100 100">
+            <circle cx="50" cy="55" r="40" fill="#ff8c00" />
+            <circle cx="50" cy="55" r="38" fill="#ffa500" />
+            <path d="M50,15 Q45,5 35,8 Q45,12 50,15" fill="#228b22" />
+            <rect x="48" y="12" width="4" height="6" rx="2" fill="#8b4513" />
+        </svg>
+
+        <div class="explosion">
+            <svg class="particle p1" viewBox="0 0 40 40"><path d="M10,30 Q0,10 20,0 Q30,20 10,30" fill="#ffa500"/></svg>
+            <svg class="particle p2" viewBox="0 0 40 40"><path d="M30,30 Q40,10 20,0 Q10,20 30,30" fill="#ff8c00"/></svg>
+            <svg class="particle p3" viewBox="0 0 40 40"><path d="M5,20 Q20,5 35,10 Q20,35 5,20" fill="#ffa500"/></svg>
+            <svg class="particle p4" viewBox="0 0 40 40"><path d="M35,20 Q20,5 5,10 Q20,35 35,20" fill="#ff8c00"/></svg>
+            <svg class="particle p5" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#ffbc40"/></svg>
+            <svg class="particle p6" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" fill="#ffa500"/></svg>
+        </div>
+        
+        <div class="reset-hint">Click to reset</div>
+    </div>
+
+    <script>
+        function explodeOrange() {
+            const container = document.getElementById('orangeContainer');
+            
+            if (!container.classList.contains('exploded')) {
+                // Explode
+                container.classList.add('exploded');
+            } else {
+                // Reset so they can do it again
+                container.classList.remove('exploded');
+                
+                // Quick reset trick for CSS animations
+                const fragments = container.querySelector('.explosion');
+                const clone = fragments.cloneNode(true);
+                fragments.parentNode.replaceChild(clone, fragments);
+            }
+        }
+    </script>
+</body>
+</html>
+
